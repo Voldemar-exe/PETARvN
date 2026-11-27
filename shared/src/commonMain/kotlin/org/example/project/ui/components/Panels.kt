@@ -139,6 +139,33 @@ private fun RegisterColumn(registers: List<RegisterValue>, modifier: Modifier = 
 }
 
 @Composable
+fun MemoryPanel(output: String, modifier: Modifier = Modifier) {
+    Column(modifier.background(PaperWhite)) {
+        PanelHeading("Память")
+        val scroll = rememberScrollState()
+        LaunchedEffect(output) {
+            scroll.scrollTo(scroll.maxValue)
+        }
+        SelectionContainer(
+            Modifier
+                .fillMaxSize()
+                .verticalScroll(scroll)
+                .testTag(TestTags.OUTPUT)
+                .padding(horizontal = 16.dp, vertical = 4.dp),
+        ) {
+            Text(
+                text = output.ifEmpty { "Пока пусто" },
+                color = if (output.isEmpty()) BlueSlate else JetBlack,
+                fontFamily = if (output.isEmpty()) FontFamily.SansSerif else FontFamily.Monospace,
+                fontSize = 14.sp,
+                lineHeight = 22.sp,
+            )
+        }
+    }
+}
+
+
+@Composable
 fun InputPanel(
     state: ProcessorUiState,
     onInputChange: (String) -> Unit,

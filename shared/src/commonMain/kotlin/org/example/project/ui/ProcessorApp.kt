@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import org.example.project.ui.components.AssemblyEditor
 import org.example.project.ui.components.EventLogPanel
 import org.example.project.ui.components.InputPanel
+import org.example.project.ui.components.MemoryPanel
 import org.example.project.ui.components.OutputPanel
 import org.example.project.ui.components.PanelHeading
 import org.example.project.ui.components.RegistersPanel
@@ -120,10 +121,17 @@ fun ProcessorWorkspace(
                     )
                 }
                 VerticalDivider(color = Silver)
-                RegistersPanel(
-                    registers = state.registers,
-                    modifier = Modifier.weight(0.35f).fillMaxHeight(),
-                )
+                Column(Modifier.weight(0.65f).fillMaxHeight()) {
+                    RegistersPanel(
+                        registers = state.registers,
+                        modifier = Modifier.weight(0.35f).fillMaxHeight(),
+                    )
+                    HorizontalDivider(color = Silver)
+                    MemoryPanel(
+                        output = state.memoryWords,
+                        modifier = Modifier.weight(0.08f).fillMaxHeight(),
+                    )
+                }
             }
 
             HorizontalDivider(color = Silver)

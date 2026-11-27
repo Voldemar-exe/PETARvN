@@ -1,6 +1,7 @@
 package org.example.project.ui.contract
 
 import kotlinx.coroutines.flow.Flow
+import org.example.project.components.memory.Memory
 
 /** UI-independent boundary for a local library, process, or another adapter. */
 interface ProcessorBackend {
@@ -46,6 +47,7 @@ sealed interface BackendEvent {
     data class State(
         override val sessionId: Long,
         val registers: List<RegisterValue>,
+        val memoryState: Memory,
         val currentLine: Int?,
     ) : BackendEvent
 

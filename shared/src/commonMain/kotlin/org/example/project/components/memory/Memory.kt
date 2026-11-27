@@ -3,6 +3,7 @@ package org.example.project.components.memory
 class Memory(val sizeWords: Int = DEFAULT_SIZE_WORDS) {
 
     private val words = MutableList(sizeWords) { 0 }
+    val pubWords get() = words
 
     init {
         require(sizeWords > 0) { "Size must be greater than 0: $sizeWords" }

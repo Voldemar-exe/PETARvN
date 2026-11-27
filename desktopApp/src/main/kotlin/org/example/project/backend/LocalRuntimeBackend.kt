@@ -7,18 +7,14 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import org.example.project.components.compiler.model.CompilationResult
-import org.example.project.components.runtime.Runtime as ProcessorRuntime
 import org.example.project.components.runtime.model.ExecutionResult
 import org.example.project.components.runtime.model.LogLevel
 import org.example.project.components.translator.model.instruction.Register
-import org.example.project.ui.contract.BackendEvent
-import org.example.project.ui.contract.BackendLog
-import org.example.project.ui.contract.BackendLogKind
-import org.example.project.ui.contract.ProcessorBackend
-import org.example.project.ui.contract.RegisterValue
+import org.example.project.ui.contract.*
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.concurrent.LinkedBlockingQueue
+import org.example.project.components.runtime.Runtime as ProcessorRuntime
 
 /** Translates the supplied Runtime API into UI events; executes no instructions itself. */
 class LocalRuntimeBackend : ProcessorBackend {
@@ -226,11 +222,14 @@ class LocalRuntimeBackend : ProcessorBackend {
         } + listOf(
             RegisterValue("EIP", processorState.eip.toLong(), 32),
             RegisterValue("EFLAGS", processorState.eflags.toLong(), 32),
+            RegisterValue("EIC", processorState.eic.toLong(), 32),
         )
+        println(current.memoryState.value.pubWords.toString())
         mutableEvents.emit(
             BackendEvent.State(
                 sessionId = sessionId,
                 registers = registers,
+                memoryState = current.memoryState.value,
                 currentLine = if (showCurrentLine) {
                     current.sourceLine(executedAddress ?: processorState.eip)
                 } else {

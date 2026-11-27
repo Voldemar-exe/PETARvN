@@ -40,6 +40,7 @@ data class ProcessorUiState(
     val source: String = DEFAULT_SOURCE,
     val status: ExecutionStatus = ExecutionStatus.READY,
     val registers: List<RegisterValue> = emptyList(),
+    val memoryWords: String = "",
     val input: String = "",
     val inputPrompt: String? = null,
     val inputResumeStatus: ExecutionStatus = ExecutionStatus.RUNNING,

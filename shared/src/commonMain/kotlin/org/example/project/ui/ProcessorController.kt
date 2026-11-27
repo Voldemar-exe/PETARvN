@@ -60,6 +60,7 @@ class ProcessorController(
             it.copy(
                 status = ExecutionStatus.RUNNING,
                 registers = emptyList(),
+                memoryWords = "",
                 output = "",
                 input = "",
                 inputPrompt = null,
@@ -81,6 +82,7 @@ class ProcessorController(
             it.copy(
                 status = ExecutionStatus.STEPPING,
                 registers = if (restart) emptyList() else it.registers,
+                memoryWords = it.memoryWords,
                 output = if (restart) "" else it.output,
                 input = "",
                 inputPrompt = null,
@@ -100,6 +102,7 @@ class ProcessorController(
             it.copy(
                 status = ExecutionStatus.READY,
                 registers = emptyList(),
+                memoryWords = "",
                 output = "",
                 input = "",
                 inputPrompt = null,
@@ -163,6 +166,7 @@ class ProcessorController(
                                 changed = previous.isNotEmpty() && previous[register.name]?.value != register.value
                             )
                         },
+                        memoryWords = event.memoryState.pubWords.toString(),
                         currentLine = event.currentLine,
                     )
                 }
@@ -195,6 +199,7 @@ class ProcessorController(
                 is BackendEvent.Completed -> current.copy(
                     status = ExecutionStatus.COMPLETED,
                     registers = current.registers.map { it.copy(changed = false) },
+                    memoryWords = current.memoryWords,
                     currentLine = null,
                     programLoaded = true,
                     inputPrompt = null,
