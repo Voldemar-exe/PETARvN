@@ -35,7 +35,9 @@ class Processor(
         current = ProcessorState(
             eip = entryPoint,
             esp = memory.sizeBytes,
-            eic = entryPoint
+            eic = entryPoint,
+            eipVal = memory[entryPoint/Memory.WORD_BYTES],
+            eicVal = memory[entryPoint/Memory.WORD_BYTES]
         )
         isHalted = false
         publish()
@@ -48,6 +50,8 @@ class Processor(
             val instruction = fetch(address)
             current.eic = address
             current.eip = address + Memory.WORD_BYTES
+            current.eicVal = memory[address/Memory.WORD_BYTES]
+            current.eipVal = memory[(address + Memory.WORD_BYTES)/Memory.WORD_BYTES]
             execute(instruction, address)
         } catch (fault: ProcessorFault) {
             isHalted = true
@@ -72,6 +76,7 @@ class Processor(
 
     fun setInstructionPointer(address: Int) {
         current.eip = address
+        current.eipVal = memory[(address + Memory.WORD_BYTES)/Memory.WORD_BYTES]
         publish()
     }
 
@@ -169,7 +174,10 @@ class Processor(
             Opcode.MUL -> multiply(instruction)
             Opcode.DIV -> divide(instruction)
             Opcode.JMP, Opcode.JZ, Opcode.JNZ, Opcode.JL, Opcode.JG, Opcode.JC, Opcode.JNC ->
-                if (jumpTaken(opcode)) current.eip = jumpTarget(instruction)
+                if (jumpTaken(opcode)) {
+                    current.eip = jumpTarget(instruction)
+                    current.eipVal = memory[(current.eip + Memory.WORD_BYTES)/Memory.WORD_BYTES]
+                }
 
             Opcode.RET, Opcode.HLT -> {
                 isHalted = true

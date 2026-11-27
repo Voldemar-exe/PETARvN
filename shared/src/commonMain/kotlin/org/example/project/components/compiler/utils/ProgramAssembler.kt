@@ -32,7 +32,7 @@ class ProgramAssembler(private val codec: InstructionCodec) {
                 CompileError.SYMBOL_UNDEFINED,
                 "symbol `main' not defined"
             )
-        val dataStart = program.codeBytes
+        val dataStart = 512
         val totalWords = program.code.size + program.dataBytes / Memory.WORD_BYTES
         if (totalWords > memory.sizeWords)
             throw CompileException(
@@ -43,8 +43,9 @@ class ProgramAssembler(private val codec: InstructionCodec) {
         for ((name, offset) in program.dataSymbols) symbols[name] = dataStart + offset
         val sourceMap = program.codeLines.toMutableMap()
         for ((offset, line) in program.dataLines) sourceMap[dataStart + offset] = line
-        val words = ArrayList<Int>(totalWords)
+        val words = ArrayList<Int>(Memory.DEFAULT_SIZE_WORDS)
         for (item in program.code) words.add(assembleInstruction(item, symbols, memory))
+        while (words.size < 512) words.add(0)
         for (item in program.data) packData(item, symbols, words)
         return CompilationResult.Success(
             words,

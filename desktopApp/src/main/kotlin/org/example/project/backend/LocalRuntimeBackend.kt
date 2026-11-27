@@ -220,11 +220,11 @@ class LocalRuntimeBackend : ProcessorBackend {
                 bits = register.width.bits,
             )
         } + listOf(
-            RegisterValue("EIP", processorState.eip.toLong(), 32),
+            RegisterValue("EIP", processorState.eipVal.toLong(), 32),
             RegisterValue("EFLAGS", processorState.eflags.toLong(), 32),
-            RegisterValue("EIC", processorState.eic.toLong(), 32),
+            RegisterValue("EIC", processorState.eicVal.toLong(), 32),
         )
-        println(current.memoryState.value.pubWords.toString())
+        println(current.memoryState.value.pubWords)
         mutableEvents.emit(
             BackendEvent.State(
                 sessionId = sessionId,

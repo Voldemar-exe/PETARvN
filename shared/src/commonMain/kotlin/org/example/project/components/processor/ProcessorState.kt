@@ -16,6 +16,11 @@ data class ProcessorState(
     var edi: Int = 0,
     var eip: Int = 0,
     var eic: Int = 0,
+    var eipVal: Int = 0,
+    var eicVal: Int = 0,
+    var cs: Int = 0,
+    val ds: Int = 512,
+    val ss: Int = 16320,
     var eflags: Int = DEFAULT_FLAGS
 ) {
 
