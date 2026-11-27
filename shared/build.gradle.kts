@@ -18,9 +18,17 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+            implementation(kotlin("test"))
+            implementation("junit:junit:4.13.2")
+            implementation("org.jetbrains.compose.ui:ui-test-junit4:1.12.0")
+            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+            implementation(project(":desktopApp"))
+            implementation("junit:junit:4.13.2")
+            implementation("org.jetbrains.compose.ui:ui-test-junit4:1.12.0")
+            implementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
         }
     }
 }
