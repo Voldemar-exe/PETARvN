@@ -15,6 +15,7 @@ data class ProcessorState(
     var esi: Int = 0,
     var edi: Int = 0,
     var eip: Int = 0,
+    var eic: Int = 0,
     var eflags: Int = DEFAULT_FLAGS
 ) {
 

@@ -33,6 +33,7 @@ class Runtime(
     private val text = StringBuilder()
 
     val registers: StateFlow<ProcessorState> = processor.state
+    val memoryState: StateFlow<Memory> = MutableStateFlow(memory).asStateFlow()
     val logs: StateFlow<List<LogEntry>> = logFlow.asStateFlow()
     val output: StateFlow<String> = outputText.asStateFlow()
     val program: StateFlow<CompilationResult?> = programFlow.asStateFlow()

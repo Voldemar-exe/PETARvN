@@ -32,7 +32,11 @@ class Processor(
         private set
 
     fun reset(entryPoint: Int = 0) {
-        current = ProcessorState(eip = entryPoint, esp = memory.sizeBytes)
+        current = ProcessorState(
+            eip = entryPoint,
+            esp = memory.sizeBytes,
+            eic = entryPoint
+        )
         isHalted = false
         publish()
     }
@@ -42,6 +46,7 @@ class Processor(
         val address = current.eip
         return try {
             val instruction = fetch(address)
+            current.eic = address
             current.eip = address + Memory.WORD_BYTES
             execute(instruction, address)
         } catch (fault: ProcessorFault) {
